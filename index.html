@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile Website</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+    background: radial-gradient(circle at top, rgba(56,189,248,0.18), transparent 25%),
+                linear-gradient(180deg, #020617 0%, #0f172a 100%);
+    color:#e2e8f0;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:linear-gradient(135deg, transparent 0%, rgba(135, 204, 233, 0.06) 35%, transparent 70%);
+    pointer-events:none;
+}
+
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:rgba(15,23,42,0.88);
+    padding:18px 24px;
+    z-index:1000;
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+nav ul{
+    display:flex;
+    justify-content:center;
+    list-style:none;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+nav ul li a{
+    color:#7dd3fc;
+    text-decoration:none;
+    font-weight:700;
+    letter-spacing:.05em;
+    transition:0.25s ease;
+}
+
+nav ul li a:hover,
+nav ul li a:focus{
+    color:#ffffff;
+}
+
+section{
+    padding:120px 24px 80px;
+    text-align:center;
+    max-width:1100px;
+    margin:0 auto;
+}
+
+section:not(:first-of-type){
+    margin-top:40px;
+}
+
+.title{
+    font-size:clamp(2.6rem, 2.2vw, 3.4rem);
+    margin-bottom:18px;
+    color:#38bdf8;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    text-shadow:0 4px 40px rgba(223, 243, 252, 0.884);
+}
+
+.main-img{
+    width:100%;
+    max-width:720px;
+    border-radius:28px;
+    box-shadow:0 30px 80px rgba(15,23,42,0.45);
+    margin-top:24px;
+}
+
+.desc{
+    width:min(780px,100%);
+    margin:24px auto 0;
+    line-height:1.85;
+    color:#cbd5e1;
+    font-size:1rem;
+}
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    margin-top:28px;
+    padding:14px 28px;
+    background:linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+    color:white;
+    text-decoration:none;
+    border-radius:999px;
+    font-weight:700;
+    letter-spacing:.03em;
+    box-shadow:0 20px 35px rgba(167, 221, 247, 0.938);
+    transition:transform .25s ease, box-shadow .25s ease;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 26px 45px rgba(75, 82, 85, 0.39);
+}
+
+.member-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:24px;
+    margin-top:30px;
+}
+
+.member{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    padding:18px;
+    border-radius:28px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.18);
+    transition:transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+    overflow:hidden;
+}
+
+.member:hover{
+    transform:translateY(-6px);
+    border-color:rgba(109, 199, 238, 0.877);
+    box-shadow:0 28px 60px rgba(0,0,0,0.25);
+}
+
+.member img{
+    width:100%;
+    height:320px;
+    object-fit:cover;
+    border-radius:22px;
+}
+
+.member h3{
+    margin-top:16px;
+    color:#c0fdfd;
+    font-size:1.2rem;
+    text-transform:capitalize;
+    letter-spacing:.02em;
+}
+
+.developer{
+    background:rgba(20, 18, 18, 0.938);
+    color:#0f172a;
+    padding:36px;
+    border-radius:32px;
+    max-width:940px;
+    margin:auto;
+    box-shadow:0 35px 80px rgba(0,0,0,0.18);
+    border:1px solid rgba(241, 237, 237, 0.39);
+    display:grid;
+    grid-template-columns:1fr;
+    gap:24px;
+    text-align:left;
+}
+
+.developer img{
+    width:200px;
+    height:200px;
+    border-radius:30px;
+    object-fit:cover;
+    border:6px solid rgba(56,189,248,0.9);
+    box-shadow:0 25px 60px rgba(0,0,0,0.15);
+}
+
+.developer h2{
+    margin-bottom:8px;
+    color:#84a9ff;
+}
+
+.developer p{
+    margin:10px 0;
+    color:#86b4f5;
+    font-size:1rem;
+}
+
+.developer a{
+    color:#c4e3f3;
+    text-decoration:none;
+    font-weight:700;
+}
+
+.developer a:hover{
+    text-decoration:underline;
+}
+
+@media (min-width:900px) {
+    .developer{
+        grid-template-columns:220px 1fr;
+        align-items:center;
+    }
+}
+
+footer{
+    text-align:center;
+    padding:24px 20px 36px;
+    background:transparent;
+    color:rgba(226,232,240,0.8);
+    font-size:.95rem;
+}
+</style>
+
+</head>
+<body>
+
+<nav>
+    <ul>
+        <li><a href="#favorit">Favorit</a></li>
+        <li><a href="#boyband">Boy Band</a></li>
+        <li><a href="#member">Member</a></li>
+        <li><a href="#developer">Developer</a></li>
+    </ul>
+</nav>
+
+<!-- FAVORIT -->
+<section id="favorit">
+    <h1 class="title">Favorit</h1>
+
+    <img src="favorit.jpeg" class="main-img">
+
+    <div class="desc">
+        <p>
+            James CORTIS adalah penyanyi-penulis lagu, produser, dan koreografer asal Taiwan di bawah naungan agensi BigHit Music. 
+            Ia adalah member tertua (mathyung) dari boy group Korea Selatan, CORTIS. Ia merupakan mantan anggota boy group pra-debut Trainee A.
+            Selain bernyanyi, ia dikenal sebagai sosok perfeksionis dan pekerja keras yang multitalenta. Ia sering terlibat di balik layar sebagai produser musik dan koreografer. 
+        </p>
+
+        <a href="https://www.idntimes.com/korea/kpop/biodata-dan-profil-james-cortis-00-sd4vv-68lwyg" class="btn" target="_blank">
+            See More
+        </a>
+    </div>
+</section>
+
+<!-- BOY BAND -->
+<section id="boyband">
+    <h1 class="title">Boy Band</h1>
+
+    <img src="boyband.jpeg" class="main-img">
+
+    <div class="desc">
+        <p>
+            CORTIS adalah boy grup K-pop generasi kelima dari agensi Big Hit Music (bagian dari HYBE) yang debut pada 18 Agustus 2025.
+            Menjadi grup pria pertama agensi tersebut sejak TXT (2019), nama CORTIS merupakan singkatan dari Color Outside The Lines yang berarti menciptakan karya musik tanpa batas.
+            Grup ini terdiri dari 5 anggota multinasional.
+        </p>
+
+        <a href="https://id.wikipedia.org/wiki/Cortis" class="btn" target="_blank">
+            See More
+        </a>
+    </div>
+</section>
+
+<!-- MEMBER -->
+<section id="member">
+    <h1 class="title">Member</h1>
+
+    <div class="member-container">
+
+        <div class="member">
+            <img src="junhoon.jpeg">
+            <h3>Juhoon</h3>
+        </div>
+
+        <div class="member">
+            <img src="keonho.jpeg">
+            <h3>keonho</h3>
+        </div>
+
+        <div class="member">
+            <img src="martin.jpeg">
+            <h3>martin</h3>
+        </div>
+
+        <div class="member">
+            <img src="seongheyon.jpeg">
+            <h3>seongheyon</h3>
+        </div>
+
+    </div>
+</section>
+
+<!-- DEVELOPER -->
+<section id="developer">
+    <h1 class="title">Developer</h1>
+
+    <div class="developer">
+
+        <img src="developer.jpeg">
+
+        <h2>REINA ALYCIA PUTRI</h2>
+
+        <p><b>Kelas :</b> XI.7</p>
+
+        <p><b>No Absen :</b> 35</p>
+
+        <p><b>Instagram :</b> <a href="https://www.instagram.com/crianayl" target="_blank">@crianayl</a></p>
+
+        <p><b>No Telepon :</b>  0821-3843-0960</p>
+
+        <br>
+
+        <h3>About Me</h3>
+
+        <p>
+           she liked Cortis, sejak awal melihat James di sosial media dan mendengarkan albumnya,
+            terutama yang berjudul "REDRED".
+        </p>
+
+    </div>
+</section>
+
+<footer>
+    © 2026 My Profile Website created by REINA ALYCIA PUTRI
+</footer>
+
+</body>
+</html>
